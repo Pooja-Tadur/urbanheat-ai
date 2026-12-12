@@ -1,0 +1,7 @@
+[
+  { "area": "Secunderabad", "lat": 17.4399, "lng": 78.4983, "temp_c": 42.8, "rank": 1 },
+  { "area": "Charminar", "lat": 17.3616, "lng": 78.4747, "temp_c": 42.1, "rank": 2 },
+  { "area": "Kukatpally", "lat": 17.4948, "lng": 78.3996, "temp_c": 41.5, "rank": 3 },
+  { "area": "Banjara Hills", "lat": 17.4126, "lng": 78.4482, "temp_c": 39.2, "rank": 4 },
+  { "area": "Gachibowli", "lat": 17.4401, "lng": 78.3489, "temp_c": 38.6, "rank": 5 }
+]
