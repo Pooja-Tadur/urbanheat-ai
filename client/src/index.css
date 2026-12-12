@@ -1,19 +1,22 @@
 :root {
-  --bg: #0b1020;
-  --card: #141b34;
-  --border: #243055;
-  --text: #e8ecf8;
-  --muted: #8d98b8;
+  --bg: #070b18;
+  --text: #eef2ff;
+  --muted: #9aa6c7;
   --accent: #ff7a3d;
+  --accent2: #ff3d6e;
+  --glass: rgba(255, 255, 255, 0.06);
+  --glass-border: rgba(255, 255, 255, 0.14);
 }
 
 * { box-sizing: border-box; }
 
+html, body { margin: 0; min-height: 100%; }
+
 body {
-  margin: 0;
   background: var(--bg);
   color: var(--text);
   font-family: 'Segoe UI', system-ui, sans-serif;
+  overflow-x: hidden;
 }
 
 #root {

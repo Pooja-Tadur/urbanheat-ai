@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { MapContainer, TileLayer, CircleMarker, Popup } from 'react-leaflet';
 import 'leaflet/dist/leaflet.css';
 import './App.css';
@@ -8,6 +8,58 @@ function heatColor(t) {
   if (t >= 40) return '#f97316';
   if (t >= 39) return '#facc15';
   return '#22c55e';
+}
+
+function riskLabel(t) {
+  if (t >= 42) return 'Extreme heat risk';
+  if (t >= 40) return 'High heat risk';
+  if (t >= 39) return 'Moderate heat risk';
+  return 'Low heat risk';
+}
+
+// Numbers that count up smoothly
+function useCountUp(target, decimals = 1, duration = 1200) {
+  const [val, setVal] = useState(0);
+  useEffect(() => {
+    let start = null;
+    let raf;
+    const step = (ts) => {
+      if (start === null) start = ts;
+      const p = Math.min((ts - start) / duration, 1);
+      const eased = 1 - Math.pow(1 - p, 3);
+      setVal(target * eased);
+      if (p < 1) raf = requestAnimationFrame(step);
+    };
+    raf = requestAnimationFrame(step);
+    return () => cancelAnimationFrame(raf);
+  }, [target, duration]);
+  return val.toFixed(decimals);
+}
+
+// Glass card that tilts in 3D following the mouse
+function Tilt({ children, delay = 0 }) {
+  const ref = useRef(null);
+  const onMove = (e) => {
+    const el = ref.current;
+    const r = el.getBoundingClientRect();
+    const x = (e.clientX - r.left) / r.width - 0.5;
+    const y = (e.clientY - r.top) / r.height - 0.5;
+    el.style.transform = `perspective(800px) rotateY(${x * 14}deg) rotateX(${-y * 14}deg) scale(1.03)`;
+  };
+  const onLeave = () => {
+    ref.current.style.transform = 'perspective(800px) rotateX(0deg) rotateY(0deg) scale(1)';
+  };
+  return (
+    <div
+      ref={ref}
+      className="glass tilt kpi fade-up"
+      style={{ animationDelay: `${delay}s` }}
+      onMouseMove={onMove}
+      onMouseLeave={onLeave}
+    >
+      {children}
+    </div>
+  );
 }
 
 function App() {
@@ -22,84 +74,129 @@ function App() {
   }, []);
 
   const hottest = hotspots[0];
-  const avg = hotspots.length
-    ? (hotspots.reduce((s, h) => s + h.temp_c, 0) / hotspots.length).toFixed(1)
-    : '-';
+  const peak = hottest ? hottest.temp_c : 0;
+  const avgNum = hotspots.length
+    ? hotspots.reduce((s, h) => s + h.temp_c, 0) / hotspots.length
+    : 0;
+
+  const peakShown = useCountUp(peak, 1);
+  const avgShown = useCountUp(avgNum, 1);
+  const countShown = useCountUp(hotspots.length, 0);
 
   return (
-    <div className="app">
-      <div className="header">
-        <div>
-          <h1>Urban<span>Heat</span> AI</h1>
-          <p>Satellite-based urban heat and energy demand prediction</p>
-        </div>
-        <div className="badge">Hyderabad, India</div>
+    <>
+      <div className="bg">
+        <div className="orb o1" />
+        <div className="orb o2" />
+        <div className="orb o3" />
       </div>
 
-      {error && <p style={{ color: '#ef4444' }}>{error}</p>}
-
-      <div className="kpis">
-        <div className="kpi">
-          <div className="label">Hottest area</div>
-          <div className="value">{hottest ? hottest.area : '-'}</div>
-          <div className="sub">{hottest ? `${hottest.temp_c}°C surface temperature` : ''}</div>
-        </div>
-        <div className="kpi">
-          <div className="label">Average hotspot temperature</div>
-          <div className="value">{avg}°C</div>
-          <div className="sub">Across top {hotspots.length} hotspots</div>
-        </div>
-        <div className="kpi">
-          <div className="label">Hotspots tracked</div>
-          <div className="value">{hotspots.length}</div>
-          <div className="sub">Sample data for now</div>
-        </div>
-      </div>
-
-      <div className="main">
-        <div className="panel">
-          <h2>Urban Heat Map</h2>
-          <MapContainer center={[17.42, 78.45]} zoom={11} className="map">
-            <TileLayer
-              url="https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png"
-              attribution="&copy; OpenStreetMap &copy; CARTO"
-            />
-            {hotspots.map((h) => (
-              <CircleMarker
-                key={h.rank}
-                center={[h.lat, h.lng]}
-                radius={14 + (h.temp_c - 38) * 2}
-                pathOptions={{ color: heatColor(h.temp_c), fillColor: heatColor(h.temp_c), fillOpacity: 0.55 }}
-              >
-                <Popup>
-                  <b>{h.area}</b><br />
-                  {h.temp_c}°C (rank #{h.rank})
-                </Popup>
-              </CircleMarker>
-            ))}
-          </MapContainer>
-          <div className="legend">
-            <span><i className="dot" style={{ background: '#ef4444' }} />42°C+</span>
-            <span><i className="dot" style={{ background: '#f97316' }} />40-42°C</span>
-            <span><i className="dot" style={{ background: '#facc15' }} />39-40°C</span>
-            <span><i className="dot" style={{ background: '#22c55e' }} />below 39°C</span>
+      <div className="app">
+        <div className="header fade-up">
+          <div>
+            <h1 className="logo">Urban<span>Heat</span> AI</h1>
+            <p className="tagline">Satellite-based urban heat and energy demand prediction</p>
+          </div>
+          <div className="badges">
+            <div className="glass badge"><i className="live-dot" /> Sample data</div>
+            <div className="glass badge">Hyderabad, India</div>
           </div>
         </div>
 
-        <div className="panel">
-          <h2>Hotspot Ranking</h2>
-          <ul className="list">
-            {hotspots.map((h) => (
-              <li className="item" key={h.rank}>
-                <div className="rank" style={{ background: heatColor(h.temp_c) }}>{h.rank}</div>
-                <div className="name">{h.area}</div>
-                <div className="temp" style={{ color: heatColor(h.temp_c) }}>{h.temp_c}°C</div>
-              </li>
-            ))}
-          </ul>
+        {error && <p style={{ color: '#ef4444' }}>{error}</p>}
+
+        <div className="kpis">
+          <Tilt delay={0.1}>
+            <div className="label">Hottest area</div>
+            <div className="value grad">{hottest ? hottest.area : '-'}</div>
+            <div className="sub">Rank #1 surface temperature</div>
+          </Tilt>
+          <Tilt delay={0.2}>
+            <div className="label">Peak temperature</div>
+            <div className="value">{peakShown}°C</div>
+            <div className="sub">Highest hotspot reading</div>
+          </Tilt>
+          <Tilt delay={0.3}>
+            <div className="label">Average hotspot temp</div>
+            <div className="value">{avgShown}°C</div>
+            <div className="sub">Across the top hotspots</div>
+          </Tilt>
+          <Tilt delay={0.4}>
+            <div className="label">Hotspots tracked</div>
+            <div className="value">{countShown}</div>
+            <div className="sub">Real satellite data coming soon</div>
+          </Tilt>
         </div>
+
+        <div className="main">
+          <div className="glass panel fade-up" style={{ animationDelay: '0.5s' }}>
+            <h2>🔥 Urban Heat Map</h2>
+            <MapContainer center={[17.42, 78.45]} zoom={11} className="map">
+              <TileLayer
+                url="https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png"
+                attribution="&copy; OpenStreetMap &copy; CARTO"
+              />
+              {hotspots.map((h) => (
+                <CircleMarker
+                  key={h.rank}
+                  center={[h.lat, h.lng]}
+                  radius={14 + (h.temp_c - 38) * 2.5}
+                  pathOptions={{
+                    color: heatColor(h.temp_c),
+                    fillColor: heatColor(h.temp_c),
+                    fillOpacity: 0.55,
+                    className: 'pulse-circle',
+                  }}
+                >
+                  <Popup>
+                    <b>{h.area}</b><br />
+                    {h.temp_c}°C (rank #{h.rank})<br />
+                    {riskLabel(h.temp_c)}
+                  </Popup>
+                </CircleMarker>
+              ))}
+            </MapContainer>
+            <div className="scale">
+              <div className="scale-bar" />
+              <div className="scale-labels">
+                <span>Cooler (below 39°C)</span>
+                <span>Hotter (42°C+)</span>
+              </div>
+            </div>
+          </div>
+
+          <div className="glass panel fade-up" style={{ animationDelay: '0.6s' }}>
+            <h2>📍 Hotspot Ranking</h2>
+            <ul className="list">
+              {hotspots.map((h) => (
+                <li className="item" key={h.rank}>
+                  <div className="item-top">
+                    <div className="rank" style={{ background: heatColor(h.temp_c), color: heatColor(h.temp_c) }}>
+                      <span style={{ color: '#0b1020' }}>{h.rank}</span>
+                    </div>
+                    <div>
+                      <div className="name">{h.area}</div>
+                      <div className="risk">{riskLabel(h.temp_c)}</div>
+                    </div>
+                    <div className="temp" style={{ color: heatColor(h.temp_c) }}>{h.temp_c}°C</div>
+                  </div>
+                  <div className="bar">
+                    <div
+                      style={{
+                        width: `${Math.min(100, ((h.temp_c - 36) / 8) * 100)}%`,
+                        background: heatColor(h.temp_c),
+                      }}
+                    />
+                  </div>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+
+        <div className="footer">UrbanHeat AI · Landsat + Sentinel-2 · Built for Hyderabad</div>
       </div>
-    </div>
+    </>
   );
 }
 
