@@ -1,7 +1,72 @@
 [
-  { "area": "Secunderabad", "lat": 17.4399, "lng": 78.4983, "temp_c": 42.8, "rank": 1 },
-  { "area": "Charminar", "lat": 17.3616, "lng": 78.4747, "temp_c": 42.1, "rank": 2 },
-  { "area": "Kukatpally", "lat": 17.4948, "lng": 78.3996, "temp_c": 41.5, "rank": 3 },
-  { "area": "Banjara Hills", "lat": 17.4126, "lng": 78.4482, "temp_c": 39.2, "rank": 4 },
-  { "area": "Gachibowli", "lat": 17.4401, "lng": 78.3489, "temp_c": 38.6, "rank": 5 }
+  {
+    "area": "Hotspot 1",
+    "lat": 17.29317,
+    "lng": 78.25226,
+    "temp_c": 49.4,
+    "rank": 1
+  },
+  {
+    "area": "Hotspot 2",
+    "lat": 17.2702,
+    "lng": 78.60248,
+    "temp_c": 49.1,
+    "rank": 2
+  },
+  {
+    "area": "Hotspot 3",
+    "lat": 17.28196,
+    "lng": 78.25447,
+    "temp_c": 48.4,
+    "rank": 3
+  },
+  {
+    "area": "Hotspot 4",
+    "lat": 17.51023,
+    "lng": 78.25324,
+    "temp_c": 48.0,
+    "rank": 4
+  },
+  {
+    "area": "Hotspot 5",
+    "lat": 17.28766,
+    "lng": 78.55807,
+    "temp_c": 47.8,
+    "rank": 5
+  },
+  {
+    "area": "Hotspot 6",
+    "lat": 17.28646,
+    "lng": 78.55132,
+    "temp_c": 47.6,
+    "rank": 6
+  },
+  {
+    "area": "Hotspot 7",
+    "lat": 17.29572,
+    "lng": 78.25913,
+    "temp_c": 47.6,
+    "rank": 7
+  },
+  {
+    "area": "Hotspot 8",
+    "lat": 17.27803,
+    "lng": 78.25172,
+    "temp_c": 47.5,
+    "rank": 8
+  },
+  {
+    "area": "Hotspot 9",
+    "lat": 17.46029,
+    "lng": 78.27387,
+    "temp_c": 47.4,
+    "rank": 9
+  },
+  {
+    "area": "Hotspot 10",
+    "lat": 17.53973,
+    "lng": 78.30017,
+    "temp_c": 47.4,
+    "rank": 10
+  }
 ]
