@@ -3,17 +3,18 @@ import { MapContainer, TileLayer, CircleMarker, Popup } from 'react-leaflet';
 import 'leaflet/dist/leaflet.css';
 import './App.css';
 
+// Colors tuned for real Hyderabad hotspot temperatures (about 44-50 C)
 function heatColor(t) {
-  if (t >= 42) return '#ef4444';
-  if (t >= 40) return '#f97316';
-  if (t >= 39) return '#facc15';
+  if (t >= 48) return '#ef4444';
+  if (t >= 46) return '#f97316';
+  if (t >= 44) return '#facc15';
   return '#22c55e';
 }
 
 function riskLabel(t) {
-  if (t >= 42) return 'Extreme heat risk';
-  if (t >= 40) return 'High heat risk';
-  if (t >= 39) return 'Moderate heat risk';
+  if (t >= 48) return 'Extreme heat risk';
+  if (t >= 46) return 'High heat risk';
+  if (t >= 44) return 'Moderate heat risk';
   return 'Low heat risk';
 }
 
@@ -98,7 +99,9 @@ function App() {
             <p className="tagline">Satellite-based urban heat and energy demand prediction</p>
           </div>
           <div className="badges">
-            <div className="glass badge"><i className="live-dot" /> Sample data</div>
+            <div className="glass badge">
+              <i className="live-dot" /> Landsat + Sentinel-2 · Mar-May 2026
+            </div>
             <div className="glass badge">Hyderabad, India</div>
           </div>
         </div>
@@ -107,7 +110,7 @@ function App() {
 
         <div className="kpis">
           <Tilt delay={0.1}>
-            <div className="label">Hottest area</div>
+            <div className="label">Hottest spot</div>
             <div className="value grad">{hottest ? hottest.area : '-'}</div>
             <div className="sub">Rank #1 surface temperature</div>
           </Tilt>
@@ -124,7 +127,7 @@ function App() {
           <Tilt delay={0.4}>
             <div className="label">Hotspots tracked</div>
             <div className="value">{countShown}</div>
-            <div className="sub">Real satellite data coming soon</div>
+            <div className="sub">From Landsat 8/9 land surface temperature</div>
           </Tilt>
         </div>
 
@@ -132,15 +135,19 @@ function App() {
           <div className="glass panel fade-up" style={{ animationDelay: '0.5s' }}>
             <h2>🔥 Urban Heat Map</h2>
             <MapContainer center={[17.42, 78.45]} zoom={11} className="map">
+              {/* Free dark base map, no API key needed.
+                  If tiles do not load, replace with the OpenStreetMap line below:
+                  url="https://tile.openstreetmap.org/{z}/{x}/{y}.png" */}
               <TileLayer
-                url="https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png"
-                attribution="&copy; OpenStreetMap &copy; CARTO"
+                url="https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Base/MapServer/tile/{z}/{y}/{x}"
+                attribution="Tiles &copy; Esri"
+                maxZoom={16}
               />
               {hotspots.map((h) => (
                 <CircleMarker
                   key={h.rank}
                   center={[h.lat, h.lng]}
-                  radius={14 + (h.temp_c - 38) * 2.5}
+                  radius={Math.max(10, 14 + (h.temp_c - 44) * 2.5)}
                   pathOptions={{
                     color: heatColor(h.temp_c),
                     fillColor: heatColor(h.temp_c),
@@ -159,8 +166,8 @@ function App() {
             <div className="scale">
               <div className="scale-bar" />
               <div className="scale-labels">
-                <span>Cooler (below 39°C)</span>
-                <span>Hotter (42°C+)</span>
+                <span>Cooler (below 44°C)</span>
+                <span>Hotter (48°C+)</span>
               </div>
             </div>
           </div>
@@ -183,7 +190,7 @@ function App() {
                   <div className="bar">
                     <div
                       style={{
-                        width: `${Math.min(100, ((h.temp_c - 36) / 8) * 100)}%`,
+                        width: `${Math.min(100, Math.max(5, ((h.temp_c - 40) / 10) * 100))}%`,
                         background: heatColor(h.temp_c),
                       }}
                     />
@@ -194,7 +201,7 @@ function App() {
           </div>
         </div>
 
-        <div className="footer">UrbanHeat AI · Landsat + Sentinel-2 · Built for Hyderabad</div>
+        <div className="footer">UrbanHeat AI · Landsat 8/9 + Sentinel-2 · Built for Hyderabad</div>
       </div>
     </>
   );
