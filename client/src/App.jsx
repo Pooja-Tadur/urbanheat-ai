@@ -3,7 +3,6 @@ import { MapContainer, TileLayer, CircleMarker, Popup } from 'react-leaflet';
 import 'leaflet/dist/leaflet.css';
 import './App.css';
 
-// Colors tuned for real Hyderabad hotspot temperatures (about 44-50 C)
 function heatColor(t) {
   if (t >= 48) return '#ef4444';
   if (t >= 46) return '#f97316';
@@ -18,7 +17,6 @@ function riskLabel(t) {
   return 'Low heat risk';
 }
 
-// Numbers that count up smoothly
 function useCountUp(target, decimals = 1, duration = 1200) {
   const [val, setVal] = useState(0);
   useEffect(() => {
@@ -37,7 +35,6 @@ function useCountUp(target, decimals = 1, duration = 1200) {
   return val.toFixed(decimals);
 }
 
-// Glass card that tilts in 3D following the mouse
 function Tilt({ children, delay = 0 }) {
   const ref = useRef(null);
   const onMove = (e) => {
@@ -66,13 +63,26 @@ function Tilt({ children, delay = 0 }) {
 function App() {
   const [hotspots, setHotspots] = useState([]);
   const [error, setError] = useState('');
+  const [model, setModel] = useState(null);
+  const [green, setGreen] = useState(0.1);
 
   useEffect(() => {
     fetch('http://localhost:5000/api/hotspots')
       .then((res) => res.json())
       .then((data) => setHotspots(data))
       .catch(() => setError('Cannot reach the API. Is the server running?'));
+
+    fetch('http://localhost:5000/api/model')
+      .then((res) => res.json())
+      .then((data) => setModel(data))
+      .catch(() => {});
   }, []);
+
+  // What-if calculation
+  const coolPer10 = model ? model['ndvi_per_0.10_cooling_c'] : 0.76;
+  const cooling = (green / 0.1) * coolPer10;
+  const DEMAND_PCT_PER_C = 3; // assumption: about 3% less cooling demand per degree C
+  const demandSaving = cooling * DEMAND_PCT_PER_C;
 
   const hottest = hotspots[0];
   const peak = hottest ? hottest.temp_c : 0;
@@ -135,9 +145,6 @@ function App() {
           <div className="glass panel fade-up" style={{ animationDelay: '0.5s' }}>
             <h2>🔥 Urban Heat Map</h2>
             <MapContainer center={[17.42, 78.45]} zoom={11} className="map">
-              {/* Free dark base map, no API key needed.
-                  If tiles do not load, replace with the OpenStreetMap line below:
-                  url="https://tile.openstreetmap.org/{z}/{x}/{y}.png" */}
               <TileLayer
                 url="https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Base/MapServer/tile/{z}/{y}/{x}"
                 attribution="Tiles &copy; Esri"
@@ -199,6 +206,40 @@ function App() {
               ))}
             </ul>
           </div>
+        </div>
+
+        <div className="glass panel whatif fade-up" style={{ marginTop: 16 }}>
+          <h2>🌳 What-if: add green cover</h2>
+          <p className="risk">
+            Move the slider to simulate more vegetation (NDVI increase) in the hottest areas.
+          </p>
+          <input
+            type="range"
+            min="0"
+            max="0.2"
+            step="0.01"
+            value={green}
+            onChange={(e) => setGreen(parseFloat(e.target.value))}
+            style={{ width: '100%', accentColor: '#ff7a3d' }}
+          />
+          <div className="whatif-row">
+            <div>
+              <div className="label">NDVI increase</div>
+              <div className="value">+{green.toFixed(2)}</div>
+            </div>
+            <div>
+              <div className="label">Estimated cooling</div>
+              <div className="value grad">-{cooling.toFixed(2)}°C</div>
+            </div>
+            <div>
+              <div className="label">Est. cooling-demand saving</div>
+              <div className="value">~{demandSaving.toFixed(1)}%</div>
+            </div>
+          </div>
+          <p className="risk">
+            Cooling comes from our Random Forest model (an association in satellite data, not a proven cause).
+            The demand saving uses an assumed {DEMAND_PCT_PER_C}% per °C and is illustrative.
+          </p>
         </div>
 
         <div className="footer">UrbanHeat AI · Landsat 8/9 + Sentinel-2 · Built for Hyderabad</div>

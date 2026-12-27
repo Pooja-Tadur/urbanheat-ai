@@ -87,3 +87,8 @@
   .kpis { grid-template-columns: 1fr; }
   .logo { font-size: 1.9rem; }
 }
+.whatif-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin: 16px 0; }
+.whatif-row .label { color: var(--muted); font-size: 0.8rem; text-transform: uppercase; letter-spacing: 1px; }
+.whatif-row .value { font-size: 1.8rem; font-weight: 800; margin-top: 6px; }
+.whatif-row .value.grad { background: linear-gradient(90deg, #ffb36b, #ff3d6e); -webkit-background-clip: text; background-clip: text; color: transparent; }
+@media (max-width: 700px) { .whatif-row { grid-template-columns: 1fr; } }
