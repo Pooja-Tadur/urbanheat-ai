@@ -7,6 +7,8 @@ import 'leaflet/dist/leaflet.css';
 import './App.css';
 import Advisor from './Advisor';
 import HeatAlert from './HeatAlert';
+import WhyHot from './WhyHot';
+
 function heatColor(t) {
   if (t >= 48) return '#ef4444';
   if (t >= 46) return '#f97316';
@@ -254,7 +256,9 @@ function App() {
             megawatts. The reduction assumes the cooling applies across the area. Includes the 7-day forecast.
           </p>
         </div>
-       <HeatAlert />
+
+        <HeatAlert />
+        <WhyHot hotspots={hotspots} />
         <Advisor />
 
         <div className="footer">UrbanHeat AI · Landsat 8/9 + Sentinel-2 + Open-Meteo · Built for Hyderabad</div>
