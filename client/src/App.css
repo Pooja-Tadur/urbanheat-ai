@@ -92,3 +92,14 @@
 .whatif-row .value { font-size: 1.8rem; font-weight: 800; margin-top: 6px; }
 .whatif-row .value.grad { background: linear-gradient(90deg, #ffb36b, #ff3d6e); -webkit-background-clip: text; background-clip: text; color: transparent; }
 @media (max-width: 700px) { .whatif-row { grid-template-columns: 1fr; } }
+.why-select { background: rgba(255,255,255,0.08); color: #eef2ff; border: 1px solid rgba(255,255,255,0.2);
+  border-radius: 10px; padding: 10px 14px; font-size: 1rem; margin: 8px 0 16px; }
+.why-select option { color: #000; }
+.why-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-bottom: 12px; }
+.why-card { background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.12);
+  border-top: 3px solid #ef4444; border-radius: 14px; padding: 16px; }
+.why-card .label { color: var(--muted); font-size: 0.8rem; text-transform: uppercase; letter-spacing: 1px; }
+.why-nums { display: flex; justify-content: space-between; margin: 10px 0 6px; font-size: 0.9rem; color: var(--muted); }
+.why-nums b { color: #eef2ff; font-size: 1.4rem; }
+.why-tag { font-weight: 800; margin-bottom: 4px; }
+@media (max-width: 800px) { .why-grid { grid-template-columns: 1fr; } }

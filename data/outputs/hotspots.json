@@ -4,69 +4,129 @@
     "lat": 17.29317,
     "lng": 78.25226,
     "temp_c": 49.4,
-    "rank": 1
+    "rank": 1,
+    "ndvi": 0.172,
+    "ndbi": 0.198,
+    "mndwi": -0.473,
+    "city_ndvi": 0.286,
+    "city_ndbi": 0.068,
+    "city_mndwi": -0.412
   },
   {
     "area": "Abdullapurmet mandal",
     "lat": 17.2702,
     "lng": 78.60248,
     "temp_c": 49.1,
-    "rank": 2
+    "rank": 2,
+    "ndvi": 0.184,
+    "ndbi": 0.224,
+    "mndwi": -0.504,
+    "city_ndvi": 0.286,
+    "city_ndbi": 0.068,
+    "city_mndwi": -0.412
   },
   {
     "area": "Kanakamamidi",
     "lat": 17.28196,
     "lng": 78.25447,
     "temp_c": 48.4,
-    "rank": 3
+    "rank": 3,
+    "ndvi": 0.127,
+    "ndbi": 0.157,
+    "mndwi": -0.395,
+    "city_ndvi": 0.286,
+    "city_ndbi": 0.068,
+    "city_mndwi": -0.412
   },
   {
     "area": "Patancheru",
     "lat": 17.51023,
     "lng": 78.25324,
     "temp_c": 48.0,
-    "rank": 4
+    "rank": 4,
+    "ndvi": 0.225,
+    "ndbi": 0.214,
+    "mndwi": -0.522,
+    "city_ndvi": 0.286,
+    "city_ndbi": 0.068,
+    "city_mndwi": -0.412
   },
   {
     "area": "Gurramguda",
     "lat": 17.28766,
     "lng": 78.55807,
     "temp_c": 47.8,
-    "rank": 5
+    "rank": 5,
+    "ndvi": 0.339,
+    "ndbi": 0.122,
+    "mndwi": -0.514,
+    "city_ndvi": 0.286,
+    "city_ndbi": 0.068,
+    "city_mndwi": -0.412
   },
   {
     "area": "Gurramguda",
     "lat": 17.28646,
     "lng": 78.55132,
     "temp_c": 47.6,
-    "rank": 6
+    "rank": 6,
+    "ndvi": 0.298,
+    "ndbi": 0.132,
+    "mndwi": -0.497,
+    "city_ndvi": 0.286,
+    "city_ndbi": 0.068,
+    "city_mndwi": -0.412
   },
   {
     "area": "Surangal",
     "lat": 17.29572,
     "lng": 78.25913,
     "temp_c": 47.6,
-    "rank": 7
+    "rank": 7,
+    "ndvi": 0.21,
+    "ndbi": 0.183,
+    "mndwi": -0.505,
+    "city_ndvi": 0.286,
+    "city_ndbi": 0.068,
+    "city_mndwi": -0.412
   },
   {
     "area": "Kethireddypally",
     "lat": 17.27803,
     "lng": 78.25172,
     "temp_c": 47.5,
-    "rank": 8
+    "rank": 8,
+    "ndvi": 0.204,
+    "ndbi": 0.183,
+    "mndwi": -0.483,
+    "city_ndvi": 0.286,
+    "city_ndbi": 0.068,
+    "city_mndwi": -0.412
   },
   {
     "area": "Osman Nagar",
     "lat": 17.46029,
     "lng": 78.27387,
     "temp_c": 47.4,
-    "rank": 9
+    "rank": 9,
+    "ndvi": 0.183,
+    "ndbi": 0.181,
+    "mndwi": -0.464,
+    "city_ndvi": 0.286,
+    "city_ndbi": 0.068,
+    "city_mndwi": -0.412
   },
   {
     "area": "Narraguda",
     "lat": 17.53973,
     "lng": 78.30017,
     "temp_c": 47.4,
-    "rank": 10
+    "rank": 10,
+    "ndvi": 0.186,
+    "ndbi": 0.147,
+    "mndwi": -0.436,
+    "city_ndvi": 0.286,
+    "city_ndbi": 0.068,
+    "city_mndwi": -0.412
   }
 ]
